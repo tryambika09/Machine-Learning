@@ -1,0 +1,84 @@
+
+# House Price Prediction using Machine Learning
+
+# Step 1: Import libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# Step 2: Create dataset
+data = {
+    'Area': [1000, 1200, 1500, 1800, 2000,
+             2200, 2500, 2800, 3000, 3500],
+    'Bedrooms': [2, 2, 3, 3, 3, 4, 4, 4, 5, 5],
+    'Bathrooms': [1, 2, 2, 2, 3, 3, 3, 4, 4, 4],
+    'Parking': [1, 1, 1, 2, 2, 2, 2, 2, 3, 3],
+    'Price': [25, 30, 40, 45, 50, 60, 65, 75, 80, 95]
+}
+
+df = pd.DataFrame(data)
+
+# Step 3: Display dataset
+print("House Price Dataset:")
+print(df)
+
+# Step 4: Separate input and output
+X = df[['Area', 'Bedrooms', 'Bathrooms', 'Parking']]
+y = df['Price']
+
+# Step 5: Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Step 6: Create and train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Step 7: Predict house prices
+y_pred = model.predict(X_test)
+
+print("\nActual Prices:", list(y_test))
+print("Predicted Prices:", y_pred.round(2))
+
+# Step 8: Evaluate model
+print("\nModel Evaluation:")
+print("Mean Absolute Error:",
+      mean_absolute_error(y_test, y_pred))
+
+print("Mean Squared Error:",
+      mean_squared_error(y_test, y_pred))
+
+print("R2 Score:", r2_score(y_test, y_pred))
+
+# Step 9: Predict price for a new house
+new_house = pd.DataFrame({
+    'Area': [1600],
+    'Bedrooms': [3],
+    'Bathrooms': [2],
+    'Parking': [1]
+})
+
+predicted_price = model.predict(new_house)
+
+print("\nNew House Details:")
+print(new_house)
+
+print("Predicted House Price:",
+      round(predicted_price[0], 2), "Lakhs")
+
+# Step 10: Visualize results
+plt.scatter(y_test, y_pred)
+plt.xlabel("Actual House Price (Lakhs)")
+plt.ylabel("Predicted House Price (Lakhs)")
+plt.title("Actual vs Predicted House Prices")
+plt.show()
+
+
+
+
+
